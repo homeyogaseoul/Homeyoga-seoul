@@ -6,7 +6,8 @@ GitHub Pages로 배포됩니다.
 
 - **라이브 주소**: https://homeyogaseoul.github.io/Homeyoga-seoul/
 - **저장소**: https://github.com/homeyogaseoul/Homeyoga-seoul (public)
-- **배포 방식**: `main` 브랜치 루트를 GitHub Pages가 그대로 서빙 (별도 빌드 없음)
+- **배포 방식**: GitHub Pages가 `gh-pages` 브랜치 루트를 서빙 (`main`과 같은 내용 유지)
+- **수정 반영**: `main`에 커밋·push한 뒤 `git push origin main:gh-pages`로 라이브에 반영합니다. (Settings → Pages에서 Branch를 `main`으로 바꾸면 `gh-pages` 없이 `main`만으로 배포할 수 있습니다.)
 
 ---
 
@@ -61,7 +62,7 @@ homeyoga-site/
 
 1. Google Sheets에 회원 시트를 만들고, `확장 프로그램 → Apps Script`에서 `doGet(e)` 웹앱을 작성합니다.
 2. Apps Script를 **배포 → 웹앱**으로 내보내고, 액세스 권한을 "모든 사용자"로 설정해 `/exec` URL을 받습니다.
-3. `js/config.js`의 `MEMBER_API_URL`에 그 URL을 넣고 `main`에 push합니다.
+3. `js/config.js`의 `MEMBER_API_URL`에 그 URL을 넣고 `main`에 커밋·push한 뒤 `git push origin main:gh-pages`로 라이브에 반영합니다.
 
 ```
 GET <MEMBER_API_URL>?name=<이름>&code=<연락처 뒷 4자리 또는 회원 코드>
