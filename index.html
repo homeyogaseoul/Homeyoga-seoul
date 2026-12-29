@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>홈요가 서울 · 오피스 요가 서울</title>
+  <meta name="description" content="서울 개인 방문 요가 홈요가 서울과 기업 출강 오피스 요가 서울. 15년 차 대표 강사 맹나래가 직접 방문합니다.">
+  <meta name="theme-color" content="#FAF6EE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2355583C'/%3E%3Cpath d='M16 25c-5.5-1.8-8-6.2-8-11.4 2.7.9 5.4.9 8 2.7 2.6-1.8 5.3-1.8 8-2.7 0 5.2-2.5 9.6-8 11.4Zm0 0V15m0-3.5c0-3.4 1.8-6 4.4-7.5-.9 3.4-1.8 5.2-4.4 7.5Zm0 0c0-3.4-1.8-6-4.4-7.5.9 3.4 1.8 5.2 4.4 7.5Z' fill='none' stroke='%23F7F1E3' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="header-inner container">
+    <div class="brand" aria-live="polite">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 27c-6-2-9-6.8-9-12.6 3 1 6 1 9 3 3-2 6-2 9-3 0 5.8-3 10.6-9 12.6Z"/>
+          <path d="M16 17v10"/>
+          <path d="M16 12.5c0-4 2-7 5-9-1 4-2 6.5-5 9Zm0 0c0-4-2-7-5-9 1 4 2 6.5 5 9Z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-eyebrow" id="brand-eyebrow">HOME YOGA SEOUL</span>
+        <span class="brand-name" id="brand-name">홈요가 서울</span>
+      </span>
+    </div>
+
+    <div class="top-tabs" role="tablist" aria-label="브랜드 선택">
+      <button type="button" class="top-tab is-active" id="tab-btn-home" role="tab" aria-selected="true" aria-controls="tab-home" data-tab="home">홈요가 서울</button>
+      <button type="button" class="top-tab" id="tab-btn-office" role="tab" aria-selected="false" aria-controls="tab-office" data-tab="office">오피스 요가 서울</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container">
+
+  <!-- ============================================================
+       TAB 1 · 홈요가 서울
+  ============================================================ -->
+  <section id="tab-home" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-home" data-tab="home">
+
+    <!-- ─────────── 수강권 안내 ─────────── -->
+    <div class="page" data-page="passes">
+      <header class="page-head">
+        <p class="eyebrow">PASSES</p>
+        <h1 class="page-title">수강권 안내</h1>
+        <p class="lead">1:1 또는 2:1 레슨을 선택하면 회차별 수강권이 펼쳐집니다.</p>
+      </header>
+
+      <div class="type-picker" role="group" aria-label="레슨 종류 선택">
+        <button type="button" class="type-btn" data-pass-type="1:1" aria-pressed="false">
+          <span class="type-btn-label">1:1</span>
+          <span class="type-btn-sub">나를 위한 개인 레슨</span>
+        </button>
+        <button type="button" class="type-btn" data-pass-type="2:1" aria-pressed="false">
+          <span class="type-btn-label">2:1</span>
+          <span class="type-btn-sub">둘이 함께하는 레슨</span>
+        </button>
+      </div>
+      <p class="pass-hint" id="pass-hint">레슨 종류를 누르면 <strong>4회 · 8회 · 10회 · 20회</strong> 수강권이 아래에 펼쳐집니다.</p>
+
+      <div class="pass-panel" id="pass-panel" hidden>
+        <div class="pass-panel-head">
+          <h2 class="section-title" id="pass-panel-title"></h2>
+          <p class="pass-panel-desc" id="pass-panel-desc"></p>
+        </div>
+        <div class="pass-grid" id="pass-grid"></div>
+        <p class="fine-print">금액은 방문 지역과 회차에 따라 달라질 수 있어, 신청 후 맞춤으로 안내드립니다. 계좌이체 및 카드 결제 모두 가능합니다.</p>
+      </div>
+    </div>
+
+    <!-- ─────────── 내 수강권 ─────────── -->
+    <div class="page" data-page="mine" hidden>
+      <header class="page-head">
+        <p class="eyebrow">MY PASS</p>
+        <h1 class="page-title">내 수강권</h1>
+        <p class="lead">등록하신 성함과 연락처 뒷 4자리로 남은 횟수와 유효기간을 확인하실 수 있습니다.</p>
+      </header>
+
+      <div class="notice notice-sand">
+        <span class="notice-mark" aria-hidden="true">i</span>
+        <p><strong>안내: 구글 시트 연동 준비 중입니다.</strong> 지금은 실제 회원 조회가 연결되어 있지 않습니다. 체험용 데모 계정(<strong>체험회원 / 0000</strong>)으로 화면을 미리 보실 수 있습니다.</p>
+      </div>
+
+      <form class="card form-card" id="mine-form" novalidate>
+        <div class="field">
+          <label class="field-label" for="mine-name">이름</label>
+          <input class="input" id="mine-name" name="name" type="text" autocomplete="name" placeholder="성함">
+        </div>
+        <div class="field">
+          <label class="field-label" for="mine-code">연락처 뒷 4자리 또는 회원 코드</label>
+          <input class="input" id="mine-code" name="code" type="text" inputmode="text" autocomplete="off" maxlength="12" placeholder="예: 0000 또는 회원 코드">
+        </div>
+        <label class="check" for="mine-auto">
+          <input type="checkbox" id="mine-auto" name="auto">
+          <span class="check-text">자동 로그인 <small>이 기기에만 기억합니다</small></span>
+        </label>
+        <p class="form-error" id="mine-error" role="alert" hidden></p>
+        <div class="form-note notice-sand" id="mine-pending" hidden>
+          <p><strong>안내: 구글 시트 연동 준비 중입니다.</strong> 지금은 실제 회원 정보를 조회할 수 없습니다. 체험용 데모 계정(<strong>체험회원 / 0000</strong>)으로 화면을 미리 보실 수 있습니다.</p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="mine-submit">내 수강권 확인</button>
+        <button type="button" class="btn btn-ghost btn-block" id="mine-demo-btn">체험용 데모로 미리 보기</button>
+      </form>
+
+      <section class="result-card" id="mine-result" aria-live="polite" hidden></section>
+    </div>
+
+    <!-- ─────────── 신규 신청 ─────────── -->
+    <div class="page" data-page="apply" hidden>
+      <header class="page-head">
+        <p class="eyebrow">NEW APPLICATION</p>
+        <h1 class="page-title">신규 신청</h1>
+        <p class="lead">선택하신 수강권과 방문 희망 정보를 적어 주시면, 확인 후 금액과 일정을 안내드립니다.</p>
+      </header>
+
+      <div class="apply-layout">
+        <form class="card form-card" id="apply-form" novalidate>
+          <fieldset class="field">
+            <legend class="field-label">레슨 종류</legend>
+            <div class="choice-row">
+              <input class="choice-input" type="radio" name="apply-type" id="apply-type-11" value="1:1" checked>
+              <label class="choice" for="apply-type-11"><strong>1:1</strong><span>개인 레슨</span></label>
+              <input class="choice-input" type="radio" name="apply-type" id="apply-type-21" value="2:1">
+              <label class="choice" for="apply-type-21"><strong>2:1</strong><span>함께하는 레슨</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="field-label">횟수</legend>
+            <div class="choice-row choice-row-4">
+              <input class="choice-input" type="radio" name="apply-sessions" id="apply-sess-4" value="4" checked>
+              <label class="choice choice-sm" for="apply-sess-4">4회</label>
+              <input class="choice-input" type="radio" name="apply-sessions" id="apply-sess-8" value="8">
+              <label class="choice choice-sm" for="apply-sess-8">8회</label>
+              <input class="choice-input" type="radio" name="apply-sessions" id="apply-sess-10" value="10">
+              <label class="choice choice-sm" for="apply-sess-10">10회</label>
+              <input class="choice-input" type="radio" name="apply-sessions" id="apply-sess-20" value="20">
+              <label class="choice choice-sm" for="apply-sess-20">20회</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field-label" for="apply-name">성함 <span class="req">필수</span></label>
+            <input class="input" id="apply-name" name="name" type="text" autocomplete="name" placeholder="성함을 입력해 주세요">
+          </div>
+          <div class="field">
+            <label class="field-label" for="apply-phone">연락처 <span class="req">필수</span></label>
+            <input class="input" id="apply-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+          </div>
+          <div class="field">
+            <label class="field-label" for="apply-area">방문 희망 지역</label>
+            <input class="input" id="apply-area" name="area" type="text" placeholder="예: 서대문구">
+          </div>
+          <div class="field">
+            <label class="field-label" for="apply-time">희망 요일 · 시간대</label>
+            <input class="input" id="apply-time" name="time" type="text" placeholder="예: 화·목 오전 / 토 오후">
+          </div>
+          <div class="field">
+            <label class="field-label" for="apply-memo">요청 메모</label>
+            <textarea class="input textarea" id="apply-memo" name="memo" rows="3" placeholder="예: 어깨가 자주 결려요 / 매트가 없어요"></textarea>
+          </div>
+
+          <p class="form-error" id="apply-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-block">신청 내용 정리하기</button>
+          <p class="form-hint">입력하신 내용은 서버에 저장되지 않으며, 이 화면에서 보낼 내용으로만 정리됩니다.</p>
+        </form>
+
+        <aside class="card pay-card" aria-labelledby="pay-title">
+          <p class="eyebrow">PAYMENT</p>
+          <h2 class="section-title" id="pay-title">입금 계좌 안내</h2>
+          <dl class="pay-list">
+            <div class="pay-row">
+              <dt>은행</dt>
+              <dd>신한은행</dd>
+            </div>
+            <div class="pay-row">
+              <dt>계좌번호</dt>
+              <dd class="pay-account">
+                <span id="account-number">110-338-883708</span>
+                <button type="button" class="btn btn-soft btn-sm" data-copy="110-338-883708" data-copy-msg="계좌번호를 복사했습니다.">계좌 복사</button>
+              </dd>
+            </div>
+            <div class="pay-row">
+              <dt>예금주</dt>
+              <dd>맹나래</dd>
+            </div>
+          </dl>
+          <p class="pay-note">계좌이체 및 카드 결제 모두 가능합니다.</p>
+          <p class="fine-print">신청 내용을 보내 주시면 금액과 가능한 일정을 먼저 안내드립니다. 안내받은 금액을 확인하신 뒤 입금해 주세요.</p>
+        </aside>
+      </div>
+
+      <section class="result-card" id="apply-result" aria-live="polite" hidden>
+        <div class="result-head">
+          <span class="badge badge-warn">자동 접수 아님</span>
+          <h2 class="section-title">보낼 신청 내용</h2>
+        </div>
+        <p class="result-notice">이 페이지는 서버로 바로 접수되지 않습니다. 아래 내용을 <strong>문자</strong>나 <strong>이메일</strong>로 보내 주시면 확인 후 연락드립니다.</p>
+        <pre class="summary-box" id="apply-summary-text" tabindex="0"></pre>
+        <div class="result-actions">
+          <a class="btn btn-primary btn-block" id="apply-sms" href="#">문자(SMS)로 보내기</a>
+          <div class="result-actions-row">
+            <a class="btn btn-outline" id="apply-mailto" href="#">이메일로 보내기</a>
+            <button type="button" class="btn btn-ghost" id="apply-copy">신청 내용 복사하기</button>
+          </div>
+        </div>
+        <p class="fine-print">문자 앱이나 메일 앱이 열리면 받는 사람과 내용을 확인하신 뒤 전송해 주세요.</p>
+      </section>
+    </div>
+
+    <!-- ─────────── 안내 ─────────── -->
+    <div class="page" data-page="info" hidden>
+      <header class="page-head">
+        <p class="eyebrow">ABOUT</p>
+        <h1 class="page-title">안내</h1>
+        <p class="lead">서울에서 개인 방문 요가 <strong>홈요가 서울</strong>을 운영하고 있습니다.</p>
+      </header>
+
+      <section class="card profile-card">
+        <div class="avatar avatar-lg" aria-hidden="true">맹</div>
+        <div class="profile-body">
+          <p class="eyebrow">대표 강사</p>
+          <h2 class="profile-name">맹나래</h2>
+          <p class="profile-role">15년 차 · 서울 개인 방문 요가</p>
+        </div>
+      </section>
+
+      <section class="card text-card">
+        <h2 class="section-title">이런 레슨을 합니다</h2>
+        <p>1:1과 2:1 방문 레슨으로, 각자의 몸 상태와 일정에 맞춘 수업을 진행합니다. 집에서 편하게, 또는 가까운 공간에서 편안하게 움직임을 시작해 보세요.</p>
+        <p><strong>2027년 온라인 클래스 확장 예정</strong> — 방문 레슨과 함께 언제 어디서나 이어 갈 수 있는 온라인 수업을 준비하고 있습니다.</p>
+      </section>
+
+      <section class="card contact-card">
+        <h2 class="section-title">연락처</h2>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">전화</span>
+            <a href="tel:+821024235758">010-2423-5758</a>
+          </li>
+          <li>
+            <span class="contact-label">이메일</span>
+            <a href="mailto:homeyogaseoul@gmail.com">homeyogaseoul@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-label">인스타그램</span>
+            <a href="https://instagram.com/homeyogaseoul" target="_blank" rel="noopener">@homeyogaseoul</a>
+          </li>
+        </ul>
+        <p class="fine-print">기업 출강은 상단의 <strong>오피스 요가 서울</strong> 탭에서 안내합니다.</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TAB 2 · 오피스 요가 서울
+  ============================================================ -->
+  <section id="tab-office" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-office" data-tab="office" hidden>
+
+    <!-- ─────────── 프로그램 ─────────── -->
+    <div class="page" data-page="programs">
+      <section class="hero">
+        <div class="hero-media">
+          <img src="assets/office-hero.webp" alt="사무실에서 함께 웃고 이야기 나누는 직장인들" width="1400" height="933" fetchpriority="high">
+        </div>
+        <div class="hero-body">
+          <p class="eyebrow eyebrow-light">OFFICE YOGA SEOUL</p>
+          <h1 class="hero-title">일하는 사람들을 위한<br>스트레칭 · 움직임 · 휴식 프로그램</h1>
+          <p class="hero-sub">15년 차 대표 강사 직접 방문 프로그램</p>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <p class="eyebrow">THE RESET SERIES</p>
+        <h2 class="section-title">목적에 맞게 고르는 5가지 프로그램</h2>
+      </div>
+
+      <div class="program-grid">
+        <article class="card program-card">
+          <div class="program-top">
+            <span class="program-no">01</span>
+            <span class="program-duration">60분</span>
+          </div>
+          <h3 class="program-name">BODY RESET</h3>
+          <p class="program-desc">목·어깨·허리를 풀어 주는 직장인 바디 스트레칭</p>
+          <div class="program-foot">
+            <span class="program-price">금액 비공개 · 맞춤 견적</span>
+            <button type="button" class="link-btn js-program-inquiry" data-program="BODY RESET">이 프로그램 문의 →</button>
+          </div>
+        </article>
+
+        <article class="card program-card">
+          <div class="program-top">
+            <span class="program-no">02</span>
+            <span class="program-duration">30분</span>
+          </div>
+          <h3 class="program-name">DESK RESET</h3>
+          <p class="program-desc">매트·운동복 없이, 의자 스트레칭</p>
+          <div class="program-foot">
+            <span class="program-price">금액 비공개 · 맞춤 견적</span>
+            <button type="button" class="link-btn js-program-inquiry" data-program="DESK RESET">이 프로그램 문의 →</button>
+          </div>
+        </article>
+
+        <article class="card program-card">
+          <div class="program-top">
+            <span class="program-no">03</span>
+            <span class="program-duration">60분</span>
+          </div>
+          <h3 class="program-name">ACTIVE RESET</h3>
+          <p class="program-desc">에너지를 채우는 움직임·근력 리셋</p>
+          <div class="program-foot">
+            <span class="program-price">금액 비공개 · 맞춤 견적</span>
+            <button type="button" class="link-btn js-program-inquiry" data-program="ACTIVE RESET">이 프로그램 문의 →</button>
+          </div>
+        </article>
+
+        <article class="card program-card">
+          <div class="program-top">
+            <span class="program-no">04</span>
+            <span class="program-duration">30~60분</span>
+          </div>
+          <h3 class="program-name">MIND RESET</h3>
+          <p class="program-desc">긴장을 내려놓는 호흡·휴식 프로그램</p>
+          <div class="program-foot">
+            <span class="program-price">금액 비공개 · 맞춤 견적</span>
+            <button type="button" class="link-btn js-program-inquiry" data-program="MIND RESET">이 프로그램 문의 →</button>
+          </div>
+        </article>
+
+        <article class="card program-card">
+          <div class="program-top">
+            <span class="program-no">05</span>
+            <span class="program-duration">60분</span>
+          </div>
+          <h3 class="program-name">SOUND RESET</h3>
+          <p class="program-desc">소리로 쉬어 가는 싱잉볼 사운드 휴식</p>
+          <div class="program-foot">
+            <span class="program-price">금액 비공개 · 맞춤 견적</span>
+            <button type="button" class="link-btn js-program-inquiry" data-program="SOUND RESET">이 프로그램 문의 →</button>
+          </div>
+        </article>
+      </div>
+      <p class="fine-print">모든 프로그램은 사무실로 직접 찾아가 진행하며, 인원과 일정에 맞춰 맞춤 견적으로 안내합니다.</p>
+    </div>
+
+    <!-- ─────────── 함께한 곳 ─────────── -->
+    <div class="page" data-page="places" hidden>
+      <header class="page-head">
+        <p class="eyebrow">TRACK RECORD</p>
+        <h1 class="page-title">함께한 곳</h1>
+        <p class="lead">2024년부터 지금까지, 다양한 기업과 기관의 일하는 시간 사이에 쉼을 더해 왔습니다.</p>
+      </header>
+
+      <section class="card stat-card">
+        <p class="stat-line">
+          <span>20여 개 기업·기관</span>
+          <span class="stat-dot" aria-hidden="true">·</span>
+          <span>약 200회 출강</span>
+        </p>
+        <p class="stat-caption">(2024~2026년 기준)</p>
+      </section>
+
+      <figure class="photo-card">
+        <img src="assets/office-group.webp" alt="매트 위에서 함께 스트레칭하는 모습" width="1200" height="800" loading="lazy">
+        <figcaption>사진: Pexels</figcaption>
+      </figure>
+
+      <section class="card text-card">
+        <h2 class="section-title">다양한 업종과 함께했습니다</h2>
+        <ul class="industry-list">
+          <li>대기업·중견·외국계 본사</li>
+          <li>공공기관·지자체·교육</li>
+          <li>방송·미디어·홈쇼핑</li>
+          <li>IT·테크·플랫폼</li>
+          <li>금융·핀테크</li>
+        </ul>
+        <p class="fine-print">보안과 예의를 위해 기업 실명과 로고는 표기하지 않습니다.</p>
+      </section>
+
+      <section class="card text-card">
+        <h2 class="section-title">운영 방식</h2>
+        <ul class="tag-list">
+          <li>단회 특강</li>
+          <li>월 1회</li>
+          <li>주 1회 정기</li>
+          <li>1페이지 만족도 리포트 제공</li>
+        </ul>
+        <p>프로그램이 끝나면 참여하신 분들의 만족도 조사를 바탕으로 간단한 리포트를 정리해 드립니다.</p>
+      </section>
+    </div>
+
+    <!-- ─────────── 만족도 조사 ─────────── -->
+    <div class="page" data-page="survey" hidden>
+      <section class="survey-card">
+        <div class="survey-media">
+          <img src="assets/singing-bowl.webp" alt="" width="1100" height="734" loading="lazy">
+        </div>
+        <div class="survey-body">
+          <p class="eyebrow eyebrow-light">WELLNESS REVIEW</p>
+          <h1 class="page-title">사후 만족도 조사</h1>
+          <p class="survey-lead">프로그램은 어떠셨나요?<br>참여하신 분들의 솔직한 의견을 들려주세요.</p>
+
+          <ul class="survey-meta">
+            <li>익명 응답</li>
+            <li>약 30초</li>
+            <li>로그인 불필요</li>
+          </ul>
+
+          <a class="btn btn-cream btn-block btn-lg" id="survey-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeC1ZyeVvvYkR9leqZEMtadp-qTxFOHYKjJQaZGQC1AgoESEA/viewform" target="_blank" rel="noopener">만족도 조사 참여하기 <span aria-hidden="true">↗</span></a>
+          <p class="survey-note">로그인 없이 30초 만에 익명으로 참여할 수 있습니다.</p>
+        </div>
+      </section>
+      <p class="fine-print center">설문은 Google Forms로 진행됩니다.</p>
+    </div>
+
+    <!-- ─────────── 기업 문의 ─────────── -->
+    <div class="page" data-page="inquiry" hidden>
+      <header class="page-head">
+        <p class="eyebrow">CONTACT</p>
+        <h1 class="page-title">기업 문의 · 제안서 요청</h1>
+        <p class="lead">아래 내용을 남겨 주시면 확인 후 맞춤 견적과 제안서를 보내 드립니다.</p>
+      </header>
+
+      <form class="card form-card" id="inquiry-form" novalidate>
+        <div class="interest-chip" id="inquiry-interest" hidden>
+          <span>관심 프로그램 · <strong id="inquiry-interest-name"></strong></span>
+          <button type="button" class="chip-remove" id="inquiry-interest-clear" aria-label="선택한 관심 프로그램 지우기">✕</button>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="inq-headcount">예상 인원</label>
+          <input class="input" id="inq-headcount" name="headcount" type="text" placeholder="예: 15명">
+        </div>
+        <div class="field">
+          <label class="field-label" for="inq-time">희망 시간대</label>
+          <input class="input" id="inq-time" name="time" type="text" placeholder="예: 평일 점심시간 / 화요일 오후">
+        </div>
+        <div class="field">
+          <label class="field-label" for="inq-place">장소 (매트 유무)</label>
+          <input class="input" id="inq-place" name="place" type="text" placeholder="예: 사내 회의실 · 매트 있음 / 없음">
+        </div>
+        <div class="field">
+          <label class="field-label" for="inq-contact-name">담당자 성함 <span class="req">필수</span></label>
+          <input class="input" id="inq-contact-name" name="contactName" type="text" autocomplete="name" placeholder="성함">
+        </div>
+        <div class="field">
+          <label class="field-label" for="inq-company">회사명 <span class="req">필수</span></label>
+          <input class="input" id="inq-company" name="company" type="text" autocomplete="organization" placeholder="회사명">
+        </div>
+        <div class="field">
+          <label class="field-label" for="inq-phone">연락처 <span class="req">필수</span></label>
+          <input class="input" id="inq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000 또는 이메일">
+        </div>
+
+        <p class="form-error" id="inquiry-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block">문의 내용 정리하기</button>
+        <p class="form-hint">입력하신 내용은 서버에 저장되지 않으며, 이 화면에서 보낼 내용으로만 정리됩니다.</p>
+      </form>
+
+      <section class="result-card" id="inquiry-result" aria-live="polite" hidden>
+        <div class="result-head">
+          <span class="badge badge-warn">자동 접수 아님</span>
+          <h2 class="section-title">보낼 문의 내용</h2>
+        </div>
+        <p class="result-notice">이 페이지는 서버로 바로 접수되지 않습니다. 아래 내용을 <strong>이메일</strong>이나 <strong>문자</strong>로 보내 주시면 확인 후 연락드립니다.</p>
+        <pre class="summary-box" id="inquiry-summary-text" tabindex="0"></pre>
+        <div class="result-actions">
+          <a class="btn btn-primary btn-block" id="inquiry-mailto" href="#">이메일로 문의하기</a>
+          <div class="result-actions-row">
+            <a class="btn btn-outline" id="inquiry-sms" href="#">문자 보내기</a>
+            <button type="button" class="btn btn-ghost" id="inquiry-copy">문의 내용 복사</button>
+          </div>
+        </div>
+        <p class="fine-print">메일 앱이나 문자 앱이 열리면 받는 사람과 내용을 확인하신 뒤 전송해 주세요.</p>
+      </section>
+
+      <section class="card contact-card">
+        <p class="eyebrow">CONTACT</p>
+        <h2 class="section-title">바로 연락하셔도 좋습니다</h2>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">전화</span>
+            <a href="tel:+821024235758">010-2423-5758</a>
+          </li>
+          <li>
+            <span class="contact-label">이메일</span>
+            <a href="mailto:homeyogaseoul@gmail.com">homeyogaseoul@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-label">인스타그램</span>
+            <a href="https://instagram.com/homeyogaseoul" target="_blank" rel="noopener">@homeyogaseoul</a>
+          </li>
+        </ul>
+        <p class="fine-print">오피스 요가 서울 · 대표 강사 맹나래 · 15년 차 대표 강사 직접 방문 프로그램</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner container">
+    <p class="footer-brand">홈요가 서울 · 오피스 요가 서울</p>
+    <div class="footer-links">
+      <a href="tel:+821024235758">010-2423-5758</a>
+      <span aria-hidden="true">·</span>
+      <a href="mailto:homeyogaseoul@gmail.com">homeyogaseoul@gmail.com</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://instagram.com/homeyogaseoul" target="_blank" rel="noopener">@homeyogaseoul</a>
+    </div>
+    <p class="footer-copy">© 2026 홈요가 서울 · 오피스 요가 서울</p>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="페이지 메뉴">
+  <div class="bottom-nav-inner">
+    <div class="nav-group" data-nav-group="home">
+      <button type="button" class="nav-item" data-route="home/passes" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v1a2.5 2.5 0 0 0 0 5v1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 15.5v-1a2.5 2.5 0 0 0 0-5v-1Z"/><path d="M14.5 7v10" stroke-dasharray="2 2.6"/></svg>
+        <span>수강권 안내</span>
+      </button>
+      <button type="button" class="nav-item" data-route="home/mine">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="10.5" r="2.2"/><path d="M8.2 16.6c.9-1.5 2.3-2.3 3.8-2.3s2.9.8 3.8 2.3"/></svg>
+        <span>내 수강권</span>
+      </button>
+      <button type="button" class="nav-item" data-route="home/apply">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+        <span>신규 신청</span>
+      </button>
+      <button type="button" class="nav-item" data-route="home/info">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2"/><circle cx="12" cy="8" r="0.7" fill="currentColor" stroke="none"/></svg>
+        <span>안내</span>
+      </button>
+    </div>
+
+    <div class="nav-group" data-nav-group="office" hidden>
+      <button type="button" class="nav-item" data-route="office/programs" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c2.2 2.4 3.3 5 3.3 7.6 0 2.7-1.1 5.3-3.3 7.9-2.2-2.6-3.3-5.2-3.3-7.9C8.7 9 9.8 6.4 12 4Z"/><path d="M5 9.8c2.6.5 4.6 1.8 5.9 3.9M19 9.8c-2.6.5-4.6 1.8-5.9 3.9"/></svg>
+        <span>프로그램</span>
+      </button>
+      <button type="button" class="nav-item" data-route="office/places">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V6.5A2.5 2.5 0 0 1 7.5 4h5A2.5 2.5 0 0 1 15 6.5V20"/><path d="M15 10h1.5a2.5 2.5 0 0 1 2.5 2.5V20"/><path d="M3 20h18"/><path d="M8.2 8h3.6M8.2 12h3.6M8.2 16h3.6"/></svg>
+        <span>함께한 곳</span>
+      </button>
+      <button type="button" class="nav-item" data-route="office/survey">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.2-7-9.4A4 4 0 0 1 12 7.8a4 4 0 0 1 7 2.8C19 15.8 12 20 12 20Z"/></svg>
+        <span>만족도 조사</span>
+      </button>
+      <button type="button" class="nav-item" data-route="office/inquiry">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="m5.2 8.4 6.8 4.8 6.8-4.8"/></svg>
+        <span>기업 문의</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
