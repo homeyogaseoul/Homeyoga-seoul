@@ -4,8 +4,8 @@
 회원과 기업에 안내하는 정적 웹페이지입니다. 빌드 도구 없이 HTML · CSS · JavaScript만으로 동작하며
 GitHub Pages로 배포됩니다.
 
-- **라이브 주소**: https://layla860925-hash.github.io/homeyoga-seoul/
-- **저장소**: https://github.com/layla860925-hash/homeyoga-seoul (public)
+- **라이브 주소**: https://homeyogaseoul.github.io/Homeyoga-seoul/
+- **저장소**: https://github.com/homeyogaseoul/Homeyoga-seoul (public)
 - **배포 방식**: `main` 브랜치 루트를 GitHub Pages가 그대로 서빙 (별도 빌드 없음)
 
 ---
