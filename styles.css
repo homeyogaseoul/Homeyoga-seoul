@@ -842,7 +842,7 @@ main.container {
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow);
-  scroll-margin-top: 128px;
+  scroll-margin-top: 140px;
 }
 
 .result-head {
@@ -865,8 +865,6 @@ main.container {
 .summary-box {
   margin: 0;
   padding: 14px;
-  max-height: 320px;
-  overflow: auto;
   border: 1px solid var(--line);
   border-radius: 14px;
   background: #FBF8F1;
@@ -1389,18 +1387,22 @@ main.container {
 
 .stat-line {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 4px 10px;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 5.4vw, 1.9rem);
+  font-size: clamp(1.4rem, 5.4vw, 1.9rem);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.45;
   letter-spacing: -.01em;
 }
 
+.stat-sub {
+  white-space: nowrap;
+}
+
 .stat-dot {
+  margin-right: 4px;
   color: var(--clay);
 }
 
@@ -1631,7 +1633,7 @@ main.container {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px 8px;
+  gap: 4px 18px;
   font-size: .82rem;
   color: var(--muted);
 }
@@ -1758,6 +1760,12 @@ main.container {
 @media (min-width: 560px) {
   .pass-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-line {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
   }
 }
 
