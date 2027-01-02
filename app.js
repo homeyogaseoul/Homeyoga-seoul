@@ -33,7 +33,7 @@
 
   var ROUTES = {
     "home/passes": { tab: "home", page: "passes", title: "수강권 안내" },
-    "home/mine": { tab: "home", page: "mine", title: "내 수강권" },
+    "home/mine": { tab: "home", page: "mine", title: "마이페이지" },
     "home/apply": { tab: "home", page: "apply", title: "신규 신청" },
     "home/info": { tab: "home", page: "info", title: "안내" },
     "office/programs": { tab: "office", page: "programs", title: "프로그램" },
@@ -45,6 +45,7 @@
   var DEFAULT_ROUTE = { home: "home/passes", office: "office/programs" };
   var lastRoute = { home: "home/passes", office: "office/programs" };
   var currentRoute = null;
+  var pendingSection = null;
 
   /* ------------------------------------------------------------
      수강권 데이터
@@ -203,9 +204,34 @@
     if (name) name.textContent = brand.name;
     document.title = target.title + " · " + brand.name;
 
-    if (!opts || !opts.noScroll) {
+    if (pendingSection) {
+      scrollToPendingSection();
+    } else if (!opts || !opts.noScroll) {
       window.scrollTo(0, 0);
     }
+  }
+
+  /* 약관 섹션으로 바로 이동 (약관 보기 링크) */
+  function scrollToPendingSection() {
+    var id = pendingSection;
+    pendingSection = null;
+    var el = document.getElementById(id);
+    if (!el) return;
+    window.requestAnimationFrame(function () {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  function initSectionLinks() {
+    document.addEventListener("click", function (ev) {
+      var link = ev.target.closest("[data-goto-section]");
+      if (!link) return;
+      var route = (link.getAttribute("href") || "").replace(/^#\/?/, "");
+      if (!ROUTES[route]) return;
+      ev.preventDefault();
+      pendingSection = link.getAttribute("data-goto-section");
+      navigate(route);
+    });
   }
 
   function initRouting() {
@@ -596,6 +622,7 @@
     var copyEl = $("#apply-copy");
     var nameInput = $("#apply-name");
     var phoneInput = $("#apply-phone");
+    var termsInput = $("#apply-terms");
 
     form.addEventListener("input", function () {
       if (resultEl && !resultEl.hidden) resultEl.hidden = true;
@@ -619,6 +646,12 @@
       if (!data.name || !data.phone) {
         showError(errorEl, "성함과 연락처를 입력해 주세요.");
         (data.name ? phoneInput : nameInput).focus();
+        return;
+      }
+
+      if (termsInput && !termsInput.checked) {
+        showError(errorEl, "수강 약관·환불 규정을 확인해 주세요.");
+        termsInput.focus();
         return;
       }
 
@@ -778,6 +811,7 @@
   function init() {
     syncConfigToDom();
     initRouting();
+    initSectionLinks();
     initPasses();
     initMine();
     initApply();

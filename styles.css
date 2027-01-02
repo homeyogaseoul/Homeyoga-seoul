@@ -1605,6 +1605,163 @@ main.container {
 }
 
 /* -------------------------------------------------------------
+   약관 · 출강 조건 (아코디언 카드)
+------------------------------------------------------------- */
+.terms-card {
+  margin: 0 0 14px;
+  scroll-margin-top: 132px;
+}
+
+.page[data-page="mine"] .terms-card,
+.page[data-page="inquiry"] .terms-card {
+  margin-top: 18px;
+}
+
+.terms-lead {
+  margin: 0 0 14px;
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.terms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.terms-item {
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: #FBF8F1;
+  overflow: hidden;
+}
+
+.terms-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  list-style: none;
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.terms-summary::-webkit-details-marker {
+  display: none;
+}
+
+.terms-summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 2px 0 0;
+  border-right: 1.8px solid var(--muted);
+  border-bottom: 1.8px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.terms-item[open] .terms-summary {
+  color: var(--olive-deep);
+}
+
+.terms-item[open] .terms-summary::after {
+  margin-top: 4px;
+  border-color: var(--olive);
+  transform: rotate(-135deg);
+}
+
+.terms-body {
+  margin: 0 14px;
+  padding: 12px 0 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.terms-body ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.terms-body li {
+  position: relative;
+  padding-left: 12px;
+  font-size: .86rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.terms-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .68em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--clay);
+}
+
+.terms-body strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.terms-card .fine-print {
+  margin-top: 14px;
+}
+
+.inline-link {
+  font-weight: 600;
+  color: var(--olive);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(86, 90, 59, .35);
+  white-space: nowrap;
+}
+
+.inline-link:hover {
+  color: var(--olive-deep);
+}
+
+/* 신규 신청서 · 약관 확인 */
+.terms-agree {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: #FBF8F1;
+}
+
+.terms-agree .check {
+  min-width: 0;
+  font-size: .86rem;
+  line-height: 1.45;
+}
+
+.terms-link {
+  flex: none;
+  font-size: .82rem;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------
    푸터
 ------------------------------------------------------------- */
 .site-footer {
@@ -1841,6 +1998,10 @@ main.container {
 
   .text-card p {
     font-size: .95rem;
+  }
+
+  .terms-card {
+    scroll-margin-top: 100px;
   }
 }
 
